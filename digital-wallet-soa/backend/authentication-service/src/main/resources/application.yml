@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: authentication-service
+  datasource:
+    url: ${AUTH_DB_URL:${DB_URL:jdbc:mysql://localhost:3307/wallet_auth?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+security:
+  jwt:
+    secret: ${JWT_SECRET:}
+    ttl-seconds: ${JWT_TTL_SECONDS:3600}
+  internal-service-token: ${INTERNAL_SERVICE_TOKEN:}
+services:
+  user:
+    base-url: ${USER_SERVICE_URL:http://localhost:8082}
+  wallet:
+    base-url: ${WALLET_SERVICE_URL:http://localhost:8083}
+server:
+  port: ${SERVER_PORT:8081}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

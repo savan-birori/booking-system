@@ -1,0 +1,5 @@
+ALTER TABLE financial_transaction
+  ADD COLUMN category VARCHAR(24) NOT NULL DEFAULT 'OTHER' AFTER description,
+  ADD CONSTRAINT ck_transaction_category CHECK(category IN (
+    'INCOME','GROCERIES','BILLS','TRANSPORT','SHOPPING','FOOD','HEALTH','EDUCATION','ENTERTAINMENT','OTHER'
+  ));

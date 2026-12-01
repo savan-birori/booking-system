@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: wallet-service
+  datasource:
+    url: ${WALLET_DB_URL:${DB_URL:jdbc:mysql://localhost:3307/wallet_wallets?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+security:
+  jwt:
+    secret: ${JWT_SECRET:}
+  internal-service-token: ${INTERNAL_SERVICE_TOKEN:}
+server:
+  port: ${SERVER_PORT:8083}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

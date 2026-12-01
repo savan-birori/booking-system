@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: reporting-service
+  datasource:
+    url: ${REPORTING_DB_URL:${DB_URL:jdbc:mysql://localhost:3307/wallet_reporting?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+security:
+  jwt:
+    secret: ${JWT_SECRET:}
+services:
+  wallet:
+    base-url: ${WALLET_SERVICE_URL:http://localhost:8083}
+  transaction:
+    base-url: ${TRANSACTION_SERVICE_URL:http://localhost:8086}
+server:
+  port: ${REPORTING_SERVER_PORT:${SERVER_PORT:8088}}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
