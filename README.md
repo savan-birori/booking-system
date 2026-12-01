@@ -24,3 +24,4 @@ Clients open the salon's public link to see its available services and promotion
 ## Existing application
 
 Legacy ClipWave source files remain in the project, but their routes are disabled. The root route opens the Studio salon system.
+"# booking-system" 
